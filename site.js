@@ -3,8 +3,8 @@ const cameras = [
   { film: 'Sunset Gold', code: 'RBJQZ-97MBC', body: 'Marigold disposable with a smiley sticker', date: true },
   { film: 'Pacific Blue', code: 'RBVX7-KLWZ3', body: 'Sky blue analog camera with a lightning bolt' },
   { film: 'Rose Haze', code: 'RCKCP-HNLYW', body: 'Blush disposable with a flower', effect: 'four frames', date: true },
-  { film: 'Silver Noir', code: 'RCWRQ-TFF87', body: 'Black pro camera with a ghost', effect: 'split reflection' },
-  { film: 'Pine Chrome', code: 'RDB9G-6HR5P', body: 'Seafoam analog camera in a leather half case', effect: 'fisheye', date: true },
+  { film: 'Silver Noir', code: 'RCWRQ-TFFYD', body: 'Black pro camera with a ghost' },
+  { film: 'Pine Chrome', code: 'RDB9G-6HRGM', body: 'Seafoam analog camera in a leather half case', date: true },
   { film: 'Cine Night', code: 'RDZMR-N3MHQ', body: 'Lavender disposable with a heart', effect: 'prism', date: true },
   { film: 'Desert Dust', code: 'RD643-MYWJG', body: 'Ivory analog camera in a canvas field case', effect: 'mirror' },
   { film: 'Cherry Pop', code: 'RFP9P-KP4XL', body: 'Vermilion disposable with cherries', effect: 'kaleidoscope', date: true }

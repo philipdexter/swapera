@@ -7,7 +7,7 @@ const cameras = [
   { film: 'Pine Chrome', code: 'RDB9G-6HRGM', body: 'Seafoam analog camera in a leather half case', date: true },
   { film: 'Cine Night', code: 'RDZMR-N3MHQ', body: 'Lavender disposable with a heart', effect: 'prism', date: true },
   { film: 'Desert Dust', code: 'RD643-MYWJG', body: 'Ivory analog camera in a canvas field case', effect: 'mirror' },
-  { film: 'Cherry Pop', code: 'RFP9P-KP4XL', body: 'Vermilion disposable with cherries', effect: 'kaleidoscope', date: true }
+  { film: 'Cherry Pop', code: 'RFP9P-KP4JC', body: 'Vermilion disposable with cherries', date: true }
 ];
 
 const gallery = document.querySelector('#cameras');

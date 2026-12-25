@@ -45,7 +45,7 @@ function select(index) {
   const { film, body, code, date, effect } = cameras[index];
   camera.src = buttons[index].firstChild.src;
   camera.alt = body;
-  photo.src = 'assets/film-' + index + '.webp';
+  photo.src = 'assets/film-' + index + '.webp?v=' + code;
   photo.alt = 'A red coupe by the ocean, shot with ' + film + (effect ? ' (' + effect + ')' : '');
   stamp.hidden = !date;
   caption.textContent = film;

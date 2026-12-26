@@ -92,10 +92,13 @@ h1 {
 }
 h1 span {
   width: .84em;
-  height: .66em;
-  margin: .08em 0 0 .28em;
-  background: linear-gradient(90deg, var(--red) 27%, transparent 27% 36%, currentColor 36% 63%, transparent 63% 72%, currentColor 72%);
-  transform: skewX(-5deg);
+  height: .84em;
+  margin: .05em 0 0 .22em;
+  /* The 132px sticker at (867, 461) in the 1120 × 736 Sunset Gold image. */
+  background: url(assets/camera-0.webp) 87.753% 76.325% / 848.485% auto no-repeat;
+  border-radius: 50%;
+  box-shadow: 0 .035em .045em #0003;
+  transform: skewX(11deg);
 }
 .intro p {
   margin-top: 2.3cqw;

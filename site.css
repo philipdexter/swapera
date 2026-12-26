@@ -103,6 +103,7 @@ h1 span {
   letter-spacing: -.036em;
   line-height: 1.38;
 }
+.download { display: block; width: 144px; margin-top: clamp(20px, 2.1cqw, 30px) }
 .desk {
   grid-area: 1/2/3/3;
   position: relative;
@@ -188,24 +189,13 @@ figcaption {
 #copy svg { width: 1.17em }
 #copy span { user-select: all; -webkit-user-select: all }
 #copy:hover span { text-decoration: underline; text-underline-offset: .3em }
-.availability, #status {
+#status {
   color: #655f54;
   font: 500 clamp(11px, 1.08cqw, 14px)/1.5 var(--mono);
   margin-top: 1.8cqw;
 }
-.availability::before {
-  content: "";
-  display: inline-block;
-  vertical-align: .12em;
-  border-radius: 50%;
-  width: .57em;
-  height: .57em;
-  margin-right: .7em;
-  background: var(--red);
-}
 #status:not(.visible) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
 #status.visible { color: #186657 }
-#status.visible + p { display: none }
 
 .collection { padding-block: min(1vw, 12px) clamp(28px, 3.8vh, 50px) }
 .divider { gap: 1.3em; font-size: 12px }
@@ -257,12 +247,13 @@ h2 { font: inherit }
   .intro, .controls { align-self: center; text-align: center }
   h1 { font-size: min(17.2cqw, 92px); margin: auto }
   .intro p { font-size: clamp(16px, 5.3cqw, 22px); margin-top: 4cqw }
-  .desk { width: min(94%, 440px); margin: min(10cqw, 46px) auto min(5cqw, 24px) }
+  .download { margin: 19px auto 0 }
+  .desk { width: min(94%, 440px); margin: min(7cqw, 46px) auto min(5cqw, 24px) }
   .controls { margin-top: 0 }
   .buttons { justify-content: center; gap: 5cqw }
   #shuffle { padding-inline: 1.2em; font-size: clamp(14px, 4cqw, 17px) }
   #copy { font-size: clamp(13px, 3.9cqw, 16px) }
-  .availability, #status { margin-top: 4cqw }
+  #status { margin-top: 4cqw }
   .collection { padding-bottom: 22px }
   .divider { font-size: 11px }
   #cameras { grid-template-columns: repeat(4, 1fr); row-gap: 23px; margin-inline: -2% }

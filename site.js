@@ -1,4 +1,4 @@
-// Each pair of images was rendered with the same Swapera R code.
+// Each pair of images was rendered with the same Swapera camera code.
 const cameras = [
   { film: 'Sunset Gold', code: 'RBJQZ-97MBC', body: 'Marigold disposable with a smiley sticker', date: true },
   { film: 'Pacific Blue', code: 'RBVX7-KLWZ3', body: 'Sky blue analog camera with a lightning bolt' },
@@ -6,7 +6,7 @@ const cameras = [
   { film: 'Silver Noir', code: 'RCWRQ-TFFYD', body: 'Black pro camera with a ghost' },
   { film: 'Pine Chrome', code: 'RDB9G-6HRGM', body: 'Seafoam analog camera in a leather half case', date: true },
   { film: 'Cine Night', code: 'RDZMR-N3MHQ', body: 'Lavender disposable with a heart', effect: 'prism', date: true },
-  { film: 'Desert Dust', code: 'RD643-MYWJG', body: 'Ivory analog camera in a canvas field case', effect: 'mirror' },
+  { name: 'Pocket 110', film: 'Tiger 200', code: 'MC9JB-ZZ5XF', body: 'Graphite Pocket 110 camera with Tiger 200 film' },
   { film: 'Cherry Pop', code: 'RFP9P-KP4JC', body: 'Vermilion disposable with cherries', date: true }
 ];
 
@@ -25,12 +25,12 @@ stamp.textContent = '’' + [now.getFullYear() % 100, now.getMonth() + 1, now.ge
 let current = 0;
 let timeout;
 
-const buttons = cameras.map(({ film }, index) => {
+const buttons = cameras.map(({ film, name, code }, index) => {
   const button = document.createElement('button');
   const thumbnail = new Image();
-  thumbnail.src = 'assets/camera-' + index + '.webp';
+  thumbnail.src = 'assets/camera-' + index + '.webp?v=' + code;
   thumbnail.alt = '';
-  button.append(thumbnail, film);
+  button.append(thumbnail, name ?? film);
   button.setAttribute('aria-pressed', index === current);
   button.addEventListener('click', () => select(index));
   gallery.append(button);
@@ -42,13 +42,13 @@ function select(index) {
   buttons[current].setAttribute('aria-pressed', false);
   current = index;
   buttons[index].setAttribute('aria-pressed', true);
-  const { film, body, code, date, effect } = cameras[index];
+  const { film, name, body, code, date, effect } = cameras[index];
   camera.src = buttons[index].firstChild.src;
   camera.alt = body;
   photo.src = 'assets/film-' + index + '.webp?v=' + code;
   photo.alt = 'A red coupe by the ocean, shot with ' + film + (effect ? ' (' + effect + ')' : '');
   stamp.hidden = !date;
-  caption.textContent = film;
+  caption.textContent = name ?? film;
   document.querySelector('#count').textContent = pad(index + 1) + ' / ' + pad(cameras.length);
   copy.firstElementChild.textContent = code;
   copy.setAttribute('aria-label', 'Copy camera code ' + code);
@@ -84,16 +84,23 @@ copy.addEventListener('click', async () => {
 });
 
 document.querySelector('#enlarge').addEventListener('click', () => {
-  const { film, effect } = cameras[current];
+  const { film, name, effect } = cameras[current];
   const full = photo.cloneNode();
   const date = stamp.cloneNode(true);
   full.removeAttribute('id');
   date.removeAttribute('id');
   viewer.querySelector('.detail').replaceChildren(full, date);
-  viewer.querySelector('p').textContent = film + (effect ? ' · ' + effect : '');
+  viewer.querySelector('p').textContent = [name, film, effect].filter(Boolean).join(' · ');
   viewer.showModal();
 });
 
 viewer.addEventListener('click', event => {
   if (event.target === viewer || event.target.closest('.detail')) viewer.close();
 });
+
+function selectLinkedCamera() {
+  const index = cameras.findIndex(camera => camera.code === location.hash.slice(1));
+  if (index >= 0) select(index);
+}
+window.addEventListener('hashchange', selectLinkedCamera);
+selectLinkedCamera();

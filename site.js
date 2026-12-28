@@ -7,7 +7,7 @@ const cameras = [
   { film: 'Pine Chrome', code: 'RDB9G-6HRGM', body: 'Seafoam analog camera in a leather half case', date: true },
   { film: 'Cine Night', code: 'RDZMR-N3MHQ', body: 'Lavender disposable with a heart', effect: 'prism', date: true },
   { name: 'Pocket 110', film: 'Tiger 200', code: 'MC9JB-ZZ5XF', body: 'Graphite Pocket 110 camera with Tiger 200 film' },
-  { film: 'Cherry Pop', code: 'RFP9P-KP4JC', body: 'Vermilion disposable with cherries', date: true }
+  { film: 'Cherry Soda', code: 'RFP9P-KP4JC', body: 'Vermilion disposable with cherries', date: true }
 ];
 
 const gallery = document.querySelector('#cameras');
@@ -28,7 +28,7 @@ let timeout;
 const buttons = cameras.map(({ film, name, code }, index) => {
   const button = document.createElement('button');
   const thumbnail = new Image();
-  thumbnail.src = 'assets/camera-' + index + '.webp?v=' + code;
+  thumbnail.src = 'assets/camera-' + index + '.webp?v=' + code + '&film=' + encodeURIComponent(film);
   thumbnail.alt = '';
   button.append(thumbnail, name ?? film);
   button.setAttribute('aria-pressed', index === current);

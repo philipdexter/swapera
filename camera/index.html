@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Open a shared camera in Swapera</title>
+  <meta name="description" content="Tap the link on your iPhone to load this camera’s film, body and effects in Swapera.">
+  <link rel="icon" href="../assets/icon.svg">
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    main { margin: auto; max-width: 29rem; padding: 10svh 0; text-align: center }
+    h1 { margin: auto; font-size: clamp(42px, 12vw, 72px) }
+    h2 { margin: 2rem 0 .75rem; letter-spacing: -.03em }
+    code { display: block; font: 500 1.6rem/1.5 var(--mono); user-select: all; -webkit-user-select: all }
+    p { margin: 1.25rem auto; max-width: 36ch }
+    .download { margin-inline: auto }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Swapera<span aria-hidden="true"></span></h1>
+    <h2>Someone shared a camera with you</h2>
+    <code id="code"></code>
+    <p id="instructions">Install Swapera on your iPhone, then tap the original link again to load the camera.</p>
+    <a class="download" href="https://apps.apple.com/app/id6852090724">
+      <img src="../assets/app-store.svg" alt="Download Swapera on the App Store" width="144" height="48">
+    </a>
+    <p><a href="../">Explore Swapera</a></p>
+  </main>
+  <script>
+    const codes = new URLSearchParams(location.search).getAll("code");
+    if (codes.length === 1 && /^[BCDFGHJKLMNPQRSTVWXYZ2-9]{5}-[BCDFGHJKLMNPQRSTVWXYZ2-9]{5}$/i.test(codes[0])) {
+      document.getElementById("code").textContent = codes[0].toUpperCase();
+      if (/iPhone|iPod/i.test(navigator.userAgent)) {
+        location.replace(document.querySelector(".download").href);
+      }
+    } else {
+      document.querySelector("h2").textContent = "Incomplete camera link";
+      document.getElementById("instructions").textContent = "Ask your friend to share the camera link again or enter their camera code in Swapera.";
+    }
+  </script>
+</body>
+</html>
